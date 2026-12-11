@@ -1,0 +1,18 @@
+[
+  {
+    "id": 1,
+    "barang_id": 1,
+    "nama_barang": "Beras 1KG",
+    "jenis": "MASUK",
+    "jumlah": 1,
+    "tanggal": "2026-12-11T13:37:47.4569037+07:00"
+  },
+  {
+    "id": 2,
+    "barang_id": 1,
+    "nama_barang": "Beras 1KG",
+    "jenis": "KELUAR",
+    "jumlah": 1,
+    "tanggal": "2026-12-11T13:38:25.9414339+07:00"
+  }
+]
