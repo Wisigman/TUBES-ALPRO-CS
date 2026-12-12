@@ -1,20 +1,20 @@
 {
   "format": 1,
   "restore": {
-    "D:\\C#\\AplikasiKoperasi\\AplikasiKoperasi.csproj": {}
+    "D:\\Pemograman\\C#\\TUBES-ALPRO-CS\\AplikasiKoperasi.csproj": {}
   },
   "projects": {
-    "D:\\C#\\AplikasiKoperasi\\AplikasiKoperasi.csproj": {
+    "D:\\Pemograman\\C#\\TUBES-ALPRO-CS\\AplikasiKoperasi.csproj": {
       "version": "1.0.0",
       "restore": {
-        "projectUniqueName": "D:\\C#\\AplikasiKoperasi\\AplikasiKoperasi.csproj",
+        "projectUniqueName": "D:\\Pemograman\\C#\\TUBES-ALPRO-CS\\AplikasiKoperasi.csproj",
         "projectName": "AplikasiKoperasi",
-        "projectPath": "D:\\C#\\AplikasiKoperasi\\AplikasiKoperasi.csproj",
-        "packagesPath": "C:\\Users\\HP\\.nuget\\packages\\",
-        "outputPath": "D:\\C#\\AplikasiKoperasi\\obj\\",
+        "projectPath": "D:\\Pemograman\\C#\\TUBES-ALPRO-CS\\AplikasiKoperasi.csproj",
+        "packagesPath": "C:\\Users\\Anonymous\\.nuget\\packages\\",
+        "outputPath": "D:\\Pemograman\\C#\\TUBES-ALPRO-CS\\obj\\",
         "projectStyle": "PackageReference",
         "configFilePaths": [
-          "C:\\Users\\HP\\AppData\\Roaming\\NuGet\\NuGet.Config"
+          "C:\\Users\\Anonymous\\AppData\\Roaming\\NuGet\\NuGet.Config"
         ],
         "originalTargetFrameworks": [
           "net10.0"

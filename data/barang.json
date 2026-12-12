@@ -11,7 +11,7 @@
     "nama": "Toples Rajut",
     "kategori": "kerajinan",
     "harga": 30000,
-    "stok": 5
+    "stok": 0
   },
   {
     "id": 3,
@@ -19,5 +19,12 @@
     "kategori": "makanan",
     "harga": 5000,
     "stok": 30
+  },
+  {
+    "id": 4,
+    "nama": "Rajut Bunga Tulip",
+    "kategori": "kerajinan",
+    "harga": 27000,
+    "stok": 20
   }
 ]

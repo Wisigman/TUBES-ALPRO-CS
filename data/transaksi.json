@@ -14,5 +14,13 @@
     "jenis": "KELUAR",
     "jumlah": 1,
     "tanggal": "2026-12-11T13:38:25.9414339+07:00"
+  },
+  {
+    "id": 3,
+    "barang_id": 2,
+    "nama_barang": "Toples Rajut",
+    "jenis": "KELUAR",
+    "jumlah": 5,
+    "tanggal": "2026-12-12T10:04:39.7216669+07:00"
   }
 ]

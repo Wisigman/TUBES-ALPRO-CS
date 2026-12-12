@@ -1,10 +1,15 @@
-/* APLIKASI MANAJEMEN KOPERASI
- * Kelompok 4
- * Anggota      :
- * 1. [NAMA - NIM]
- * 2. [NAMA - NIM]
- * 3. [NAMA - NIM]
- * 4. WISANGGENI GAGAH RAMADHAN
+/*
+ * APLIKASI MANAJEMEN KOPERASI
+ *
+ * Kelas       : 02
+ * Kelompok    : 04
+ *
+ * Anggota:
+ * 1. [Aqila Gemaliel Ramadhan - 110012630019]
+ * 2. [Fariz Hadikusuma - 110012600184]
+ * 3. [Medina Alyya Habibah -  110012600163]
+ * 4. [WIsanggeni Gagah Ramadhan -  110012600128]
+ *
  */
 
 using System;
@@ -12,525 +17,591 @@ using System.Globalization;
 using System.Text.Json;
 using System.Text.Json.Serialization;
 
-namespace ManajemenKoperasi{
+namespace ManajemenKoperasi
+{
     public class Barang
     {
         [JsonPropertyName("id")]
-        public int ID { get; set; }
-
+        public int ID_0204 { get; set; }
         [JsonPropertyName("nama")]
-        public string Nama { get; set; } = "";
-
+        public string Nama_0204 { get; set; } = "";
         [JsonPropertyName("kategori")]
-        public string Kategori { get; set; } = "";
-
+        public string Kategori_0204 { get; set; } = "";
         [JsonPropertyName("harga")]
-        public decimal Harga { get; set; }
-
+        public decimal Harga_0204 { get; set; }
         [JsonPropertyName("stok")]
-        public int Stok { get; set; }
+        public int Stok_0204 { get; set; }
     }
 
     public class Transaksi
     {
         [JsonPropertyName("id")]
-        public int ID { get; set; }
-
+        public int ID_0204 { get; set; }
         [JsonPropertyName("barang_id")]
-        public int barangID { get; set; }
-
+        public int BarangID_0204 { get; set; }
         [JsonPropertyName("nama_barang")]
-        public string namaBarang { get; set; } = "";
-
+        public string NamaBarang_0204 { get; set; } = "";
         [JsonPropertyName("jenis")]
-        public string Jenis { get; set; } = "";
-
+        public string Jenis_0204 { get; set; } = "";
         [JsonPropertyName("jumlah")]
-        public int Jumlah { get; set; }
-
+        public int Jumlah_0204 { get; set; }
         [JsonPropertyName("tanggal")]
-        public DateTime Tanggal { get; set; }
+        public DateTime Tanggal_0204 { get; set; }
     }
 
     public class Program
     {
-        private static Barang[] barang = Array.Empty<Barang>();
-        private static Transaksi[] transaksi = Array.Empty<Transaksi>();
-        private static readonly string data = Path.Combine(Directory.GetCurrentDirectory(), "data");
-        private static readonly string Barang = Path.Combine(data, "barang.json");
-        private static readonly string Transaksi = Path.Combine(data, "transaksi.json");
-        private static readonly CultureInfo wilayah = CultureInfo.GetCultureInfo("id-ID");
-        private static readonly JsonSerializerOptions JSON = new JsonSerializerOptions
-        {
-            WriteIndented = true
-        };
+        static Barang[] daftarBarang_0204 = Array.Empty<Barang>();
+        static Transaksi[] daftarTransaksi_0204 = Array.Empty<Transaksi>();
+        static string folderData_0204 = Path.Combine(Directory.GetCurrentDirectory(), "data");
+        static string fileBarang_0204 = Path.Combine(folderData_0204, "barang.json");
+        static string fileTransaksi_0204 = Path.Combine(folderData_0204, "transaksi.json");
+        static CultureInfo wilayah_0204 = CultureInfo.GetCultureInfo("id-ID");
+        static JsonSerializerOptions opsiJSON_0204 = new JsonSerializerOptions { WriteIndented = true };
 
-        public static void Main()
+        static void Main()
         {
             try
             {
                 MuatData();
                 MenuUtama();
             }
-            catch (Exception ex)
+            catch (Exception ex_0204)
             {
-                Console.WriteLine("Terjadi kesalahan aplikasi: " + ex.Message);
-                Console.WriteLine("Periksa folder data dan file JSON, lalu jalankan kembali program.");
+                Console.WriteLine("Terjadi kesalahan: " + ex_0204.Message);
+                Tunggu();
             }
         }
 
-        // -------------------- MENU UTAMA --------------------
-
-        private static void MenuUtama()
+        static void MenuUtama()
         {
-            bool menu = true;
+            bool menu_0204 = true;
 
-            while (menu)
+            while (menu_0204)
             {
                 Console.Clear();
-                Console.WriteLine("====================================================");
-                Console.WriteLine("          MANAJEMEN KOPERASI");
-                Console.WriteLine("====================================================");
+                Console.WriteLine("========================================");
+                Console.WriteLine("        MANAJEMEN KOPERASI");
+                Console.WriteLine("========================================");
                 Console.WriteLine("[1] Dashboard");
                 Console.WriteLine("[2] Tambah Barang");
-                Console.WriteLine("[3] Tampilkan Semua Barang");
+                Console.WriteLine("[3] Tampilkan Barang");
                 Console.WriteLine("[4] Ubah Barang");
                 Console.WriteLine("[5] Hapus Barang");
                 Console.WriteLine("[6] Cari Barang");
                 Console.WriteLine("[7] Filter Barang");
                 Console.WriteLine("[8] Stok Masuk");
                 Console.WriteLine("[9] Stok Keluar");
-                Console.WriteLine("[10] Riwayat Transaksi Stok");
+                Console.WriteLine("[10] Riwayat Transaksi");
                 Console.WriteLine("[0] Keluar");
-                Console.WriteLine("----------------------------------------------------");
+                Console.WriteLine("========================================");
 
-                int pilihan = BacaInt("Pilih menu: ", 0, 10);
+                int pilih_0204 = BacaInt("Pilih menu: ", 0, 10);
 
                 try
                 {
-                    switch (pilihan)
+                    switch (pilih_0204)
                     {
-                        case 1: Dashboard(); break;
-                        case 2: TambahBarang(); break;
-                        case 3: TampilBarang(barang); break;
-                        case 4: UbahBarang(); break;
-                        case 5: HapusBarang(); break;
-                        case 6: CariBarang(); break;
-                        case 7: FilterBarang(); break;
-                        case 8: UbahStok("MASUK"); break;
-                        case 9: UbahStok("KELUAR"); break;
-                        case 10: TampilRiwayat(transaksi); break;
-                        case 0: menu = false;
-                        break;
+                        case 1:
+                            Dashboard();
+                            break;
+                        case 2:
+                            TambahBarang();
+                            break;
+                        case 3:
+                            TampilBarang(daftarBarang_0204);
+                            Tunggu();
+                            break;
+                        case 4:
+                            UbahBarang();
+                            break;
+                        case 5:
+                            HapusBarang();
+                            break;
+                        case 6:
+                            CariBarang();
+                            break;
+                        case 7:
+                            FilterBarang();
+                            break;
+                        case 8:
+                            UbahStok("MASUK");
+                            break;
+                        case 9:
+                            UbahStok("KELUAR");
+                            break;
+                        case 10:
+                            Riwayat();
+                            break;
+                        case 0:
+                            menu_0204 = false;
+                            Console.WriteLine("Program selesai.");
+                            break;
                     }
                 }
-                catch (Exception ex)
+                catch (Exception ex_0204)
                 {
-                    Console.WriteLine("\n[ERROR] " + ex.Message);
-                    Menu();
+                    Console.WriteLine("\n[ERROR] " + ex_0204.Message);
+                    Console.WriteLine("Silakan ulangi proses.");
+                    Tunggu();
                 }
             }
         }
 
-        // -------------------- JSON: BACA DAN SIMPAN --------------------
-
-        private static void MuatData()
+        static void MuatData()
         {
-            Directory.CreateDirectory(data);
-            barang = BacaJson<Barang>(Barang);
-            transaksi = BacaJson<Transaksi>(Transaksi);
+            Directory.CreateDirectory(folderData_0204);
 
-            // Buat JSON kosong untuk program yang baru pertama kali dijalankan.
-            if (!File.Exists(Barang) || !File.Exists(Transaksi))
+            daftarBarang_0204 = BacaJSON<Barang>(fileBarang_0204);
+            daftarTransaksi_0204 = BacaJSON<Transaksi>(fileTransaksi_0204);
+
+            if (!File.Exists(fileBarang_0204) || !File.Exists(fileTransaksi_0204))
+            {
                 SimpanData();
+            }
         }
 
-        private static T[] BacaJson<T>(string path) where T : class
+        static T[] BacaJSON<T>(string lokasi_0204) where T : class
         {
-            if (!File.Exists(path))
+            if (!File.Exists(lokasi_0204))
                 return Array.Empty<T>();
-
             try
             {
-                string isi = File.ReadAllText(path);
-                return JsonSerializer.Deserialize<T[]>(isi, JSON) ?? Array.Empty<T>();
+                string isi_0204 = File.ReadAllText(lokasi_0204);
+
+                if (string.IsNullOrWhiteSpace(isi_0204))
+                    return Array.Empty<T>();
+
+                return JsonSerializer.Deserialize<T[]>(isi_0204, opsiJSON_0204) ?? Array.Empty<T>();
             }
-            catch (JsonException ex)
+            catch (JsonException ex_0204)
             {
-                // File rusak tidak langsung ditimpa; salin sebagai file cadangan.
-                string cadangan = path + ".rusak-" + DateTime.Now.ToString("yyyyMMdd-HHmmss");
-                File.Copy(path, cadangan, true);
-                Console.WriteLine("Peringatan: JSON tidak valid. Salinan dibuat: " + Path.GetFileName(cadangan));
-                Console.WriteLine("Detail: " + ex.Message);
+                string cadangan_0204 = lokasi_0204 + ".backup";
+                File.Copy(lokasi_0204, cadangan_0204, true);
+
+                Console.WriteLine("JSON tidak valid.");
+                Console.WriteLine("File cadangan: " + cadangan_0204);
+                Console.WriteLine(ex_0204.Message);
                 return Array.Empty<T>();
             }
         }
 
-        private static void SimpanData()
+        static void SimpanData()
         {
-            Directory.CreateDirectory(data);
-            string jsonBarang = JsonSerializer.Serialize(barang, JSON);
-            string jsonTransaksi = JsonSerializer.Serialize(transaksi, JSON);
-            File.WriteAllText(Barang, jsonBarang);
-            File.WriteAllText(Transaksi, jsonTransaksi);
+            Directory.CreateDirectory(folderData_0204);
+
+            string jsonBarang_0204 = JsonSerializer.Serialize(daftarBarang_0204, opsiJSON_0204);
+            string jsonTransaksi_0204 = JsonSerializer.Serialize(daftarTransaksi_0204, opsiJSON_0204);
+
+            File.WriteAllText(fileBarang_0204, jsonBarang_0204);
+            File.WriteAllText(fileTransaksi_0204, jsonTransaksi_0204);
         }
 
-        // -------------------- INPUT DAN UTILITAS --------------------
-
-        private static string Baca(string pesan)
+        static string BacaTeks(string pesan_0204)
         {
             while (true)
             {
-                Console.Write(pesan);
-                string? input = Console.ReadLine();
-                if (!string.IsNullOrWhiteSpace(input))
-                    return input.Trim();
-                Console.WriteLine("Input tidak boleh kosong. Silakan coba lagi.");
+                Console.Write(pesan_0204);
+                string? input_0204 = Console.ReadLine();
+
+                if (!string.IsNullOrWhiteSpace(input_0204))
+                    return input_0204.Trim();
+
+                Console.WriteLine("Input tidak boleh kosong.");
             }
         }
 
-        private static int BacaInt(string pesan, int min, int max)
+        static int BacaInt(string pesan_0204, int min_0204, int max_0204)
         {
             while (true)
             {
-                Console.Write(pesan);
-                string? input = Console.ReadLine();
+                Console.Write(pesan_0204);
+                string? input_0204 = Console.ReadLine();
 
-                if (!int.TryParse(input, out int nilai))
+                if (!int.TryParse(input_0204, out int nilai_0204))
                 {
-                    Console.WriteLine("Format salah. Masukkan bilangan bulat.");
+                    Console.WriteLine("Masukkan angka bulat.");
                     continue;
                 }
 
-                if (nilai < min || nilai > max)
+                if (nilai_0204 < min_0204 || nilai_0204 > max_0204)
                 {
-                    Console.WriteLine($"Masukkan angka antara {min} dan {max}.");
+                    Console.WriteLine($"Angka harus antara {min_0204} sampai {max_0204}");
                     continue;
                 }
 
-                return nilai;
+                return nilai_0204;
             }
         }
 
-        private static decimal Harga(string pesan)
+        static decimal BacaHarga(string pesan_0204)
         {
             while (true)
             {
-                Console.Write(pesan);
-                string? input = Console.ReadLine();
+                Console.Write(pesan_0204);
+                string? input_0204 = Console.ReadLine();
 
-                if (decimal.TryParse(input, NumberStyles.Number, wilayah, out decimal nilai) && nilai > 0)
-                    return nilai;
+                if (decimal.TryParse(input_0204, NumberStyles.Number, wilayah_0204, out decimal nilai_0204) && nilai_0204 > 0)
+                {
+                    return nilai_0204;
+                }
 
-                Console.WriteLine("Harga harus berupa angka lebih dari 0. Contoh: 9000.");
+                Console.WriteLine("Harga harus lebih dari 0.");
             }
         }
 
-        private static string Kategori()
+        static string Kategori()
         {
-            Console.WriteLine("[1] Makanan");
-            Console.WriteLine("[2] Minuman");
-            Console.WriteLine("[3] Kerajinan");
-            int pilih = BacaInt("Pilih Kategori: ", 1, 3);
-            if (pilih == 1)
-                    return "makanan";
-                else if (pilih == 2)
-                    return "minuman";
-                else
-            return "kerajinan";
+            Console.WriteLine("[1] Makanan/Minuman");
+            Console.WriteLine("[2] Kerajinan");
+            Console.WriteLine("[3] Lainnya");
+
+            int pilih_0204 = BacaInt("Kategori: ", 1, 3);
+
+            if (pilih_0204 == 1)
+                return "makanan/minuman";
+            if (pilih_0204 == 2)
+                return "kerajinan";
+
+            return "lainnya";
         }
 
-        private static int Index(int id)
+        static string MataUang(decimal nilai_0204)
         {
-            for (int i = 0; i < barang.Length; i++)
-            {
-                if (barang[i].ID == id)
-                    return i;
-            }
-            return -1;
+            return $"{nilai_0204.ToString("C2", wilayah_0204)}";
         }
 
-        private static int ID()
+        static void Tunggu()
         {
-            int terbesar = 0;
-            for (int i = 0; i < barang.Length; i++)
-                if (barang[i].ID > terbesar)
-                    terbesar = barang[i].ID;
-            return terbesar + 1;
-        }
-
-        private static void Menu()
-        {
-            Console.WriteLine("\nTekan ENTER untuk kembali ke menu...");
+            Console.WriteLine("\nTekan ENTER untuk kembali...");
             Console.ReadLine();
         }
 
-        private static string Harga(decimal nilai)
+        static int IndexBarang(int id_0204)
         {
-            return "Rp" + nilai.ToString("N0", wilayah);
-        }
-
-        // -------------------- DASHBOARD --------------------
-
-        private static void Dashboard()
-        {
-            Console.Clear();
-            Console.WriteLine("============== DASHBOARD STOK ==============");
-            int total = 0;
-            int habis = 0;
-            decimal nilai = 0;
-
-            for (int i = 0; i < barang.Length; i++)
+            for (int i_0204 = 0; i_0204 < daftarBarang_0204.Length; i_0204++)
             {
-                total += barang[i].Stok;
-                nilai += barang[i].Stok * barang[i].Harga;
-                if (barang[i].Stok == 0)
-                    habis++;
+                if (daftarBarang_0204[i_0204].ID_0204 == id_0204)
+                    return i_0204;
             }
 
-            Console.WriteLine("Jumlah jenis barang : " + barang.Length);
-            Console.WriteLine("Total unit stok     : " + total);
-            Console.WriteLine("Barang stok habis   : " + habis);
-            Console.WriteLine("Nilai seluruh stok  : " + Harga(nilai));
-            Menu();
+            return -1;
         }
 
-        // -------------------- CRUD BARANG --------------------
+        static int IDBarang()
+        {
+            int terbesar_0204 = 0;
 
-        private static void TambahBarang()
+            for (int i_0204 = 0; i_0204 < daftarBarang_0204.Length; i_0204++)
+            {
+                if (daftarBarang_0204[i_0204].ID_0204 > terbesar_0204)
+                    terbesar_0204 = daftarBarang_0204[i_0204].ID_0204;
+            }
+
+            return terbesar_0204 + 1;
+        }
+
+        static int IDTransaksi()
+        {
+            int terbesar_0204 = 0;
+
+            for (int i_0204 = 0; i_0204 < daftarTransaksi_0204.Length; i_0204++)
+            {
+                if (daftarTransaksi_0204[i_0204].ID_0204 > terbesar_0204)
+                    terbesar_0204 = daftarTransaksi_0204[i_0204].ID_0204;
+            }
+
+            return terbesar_0204 + 1;
+        }
+
+        static void Dashboard()
         {
             Console.Clear();
-            Console.WriteLine("============== TAMBAH BARANG ==============");
-            Barang data = new Barang
+            Console.WriteLine("============= DASHBOARD =============");
+
+            int totalStok_0204 = 0;
+            int barangHabis_0204 = 0;
+            decimal nilaiStok_0204 = 0;
+
+            for (int i_0204 = 0; i_0204 < daftarBarang_0204.Length; i_0204++)
             {
-                ID = ID(),
-                Nama = Baca("Nama barang: "),
-                Kategori = Kategori(),
-                Harga = Harga("Harga barang (Rp): "),
-                Stok = BacaInt("Stok awal: ", 0, int.MaxValue)
+                Barang item_0204 = daftarBarang_0204[i_0204];
+
+                totalStok_0204 += item_0204.Stok_0204;
+                nilaiStok_0204 += item_0204.Harga_0204 * item_0204.Stok_0204;
+
+                if (item_0204.Stok_0204 == 0)
+                    barangHabis_0204++;
+            }
+
+            Console.WriteLine($"Jenis barang : {daftarBarang_0204.Length}");
+            Console.WriteLine($"Total stok   : {totalStok_0204}");
+            Console.WriteLine($"Stok habis   : {barangHabis_0204}");
+            Console.WriteLine($"Nilai stok   : {MataUang(nilaiStok_0204)}");
+            
+            Tunggu();
+        }
+
+        static void TambahBarang()
+        {
+            Console.Clear();
+            Console.WriteLine("============= TAMBAH BARANG =============");
+
+            Barang baru_0204 = new Barang
+            {
+                ID_0204 = IDBarang(),
+                Nama_0204 = BacaTeks("Nama barang: "),
+                Kategori_0204 = Kategori(),
+                Harga_0204 = BacaHarga("Harga: Rp"),
+                Stok_0204 = BacaInt("Stok awal: ", 0, int.MaxValue)
             };
 
-            Array.Resize(ref barang, barang.Length + 1);
-            barang[barang.Length - 1] = data;
+            Array.Resize(ref daftarBarang_0204, daftarBarang_0204.Length + 1);
+            daftarBarang_0204[daftarBarang_0204.Length - 1] = baru_0204;
             SimpanData();
-            Console.WriteLine("Barang berhasil ditambahkan. ID barang: " + data.ID);
-            Menu();
+
+            Console.WriteLine("Barang berhasil ditambahkan.");
+            Console.WriteLine("ID barang: " + baru_0204.ID_0204);
+            Tunggu();
         }
 
-        private static void TampilBarang(Barang[] dataBarang)
+        static void TampilBarang(Barang[] data_0204)
         {
             Console.Clear();
-            Console.WriteLine("================ DAFTAR BARANG ================");
-            if (dataBarang.Length == 0)
+            Console.WriteLine("============= DAFTAR BARANG =============");
+
+            if (data_0204.Length == 0)
             {
-                Console.WriteLine("Belum ada data barang.");
-                Menu();
+                Console.WriteLine("Data barang tidak ditemukan.");
                 return;
             }
 
-            Console.WriteLine("{0,-5} {1,-22} {2,-14} {3,15} {4,8}", "ID", "NAMA", "KATEGORI", "HARGA", "STOK");
-            Console.WriteLine(new string('-', 70));
-            for (int i = 0; i < dataBarang.Length; i++)
+            Console.WriteLine("{0,-5} {1,-20} {2,-17} {3,15} {4,8}", "ID", "NAMA", "KATEGORI", "HARGA", "STOK");
+            Console.WriteLine(new string('-', 72));
+
+            for (int i_0204 = 0; i_0204 < data_0204.Length; i_0204++)
             {
-                Barang item = dataBarang[i];
-                Console.WriteLine("{0,-5} {1,-22} {2,-14} {3,15} {4,8}",
-                    item.ID,
-                    Nama(item.Nama, 21),
-                    item.Kategori,
-                    Harga(item.Harga),
-                    item.Stok);
+                Barang item_0204 = data_0204[i_0204];
+
+                Console.WriteLine("{0,-5} {1,-20} {2,-17} {3,15} {4,8}",
+                    item_0204.ID_0204,
+                    item_0204.Nama_0204,
+                    item_0204.Kategori_0204,
+                    MataUang(item_0204.Harga_0204),
+                    item_0204.Stok_0204);
             }
-            Menu();
         }
 
-        private static string Nama(string nama, int panjang)
-        {
-            return nama.Length <= panjang ? nama : nama.Substring(0, panjang - 3) + "...";
-        }
-
-        private static void UbahBarang()
+        static void UbahBarang()
         {
             Console.Clear();
-            Console.WriteLine("============== UBAH BARANG ==============");
-            int id = BacaInt("Masukkan ID barang: ", 1, int.MaxValue);
-            int index = Index(id);
-            if (index == -1)
-                throw new InvalidOperationException("Barang dengan ID tersebut tidak ditemukan.");
+            Console.WriteLine("============= UBAH BARANG =============");
 
-            Barang data = barang[index];
-            Console.WriteLine("Kosongkan perubahan dengan mengetik - untuk mempertahankan data lama.");
+            int id_0204 = BacaInt("ID barang: ", 1, int.MaxValue);
+            int index_0204 = IndexBarang(id_0204);
 
-            Console.Write("Nama [" + data.Nama + "]: ");
-            string? namaBaru = Console.ReadLine();
-            if (!string.IsNullOrWhiteSpace(namaBaru) && namaBaru.Trim() != "-")
-                data.Nama = namaBaru.Trim();
-
-            Console.WriteLine($"Kategori sekarang: {data.Kategori} (1 makanan, 2 minuman, 3 kerajinan, 0 tetap)");
-            int kategoriBaru = BacaInt("Kategori baru: ", 0, 3);
-            if (kategoriBaru == 1) data.Kategori = "makanan";
-            if (kategoriBaru == 2) data.Kategori = "minuman";
-            if (kategoriBaru == 3) data.Kategori = "kerajinan";
-
-            Console.WriteLine("Harga sekarang: " + Harga(data.Harga));
-            Console.Write("Harga baru (0 untuk tetap): ");
-            string? hargaInput = Console.ReadLine();
-            if (decimal.TryParse(hargaInput, NumberStyles.Number, wilayah, out decimal hargaBaru) && hargaBaru > 0)
-                data.Harga = hargaBaru;
-            else if (hargaInput != "0" && !string.IsNullOrWhiteSpace(hargaInput))
-                Console.WriteLine("Harga tidak valid, harga lama dipertahankan.");
-
-            Console.WriteLine("Stok sekarang: " + data.Stok);
-            Console.Write("Stok baru (kosongkan untuk tetap): ");
-            string? stokInput = Console.ReadLine();
-            if (!string.IsNullOrWhiteSpace(stokInput))
-            {
-                if (int.TryParse(stokInput, out int stokBaru) && stokBaru >= 0)
-                    data.Stok = stokBaru;
-                else
-                    Console.WriteLine("Stok tidak valid, stok lama dipertahankan.");
-            }
-
-            SimpanData();
-            Console.WriteLine("Data barang berhasil diperbarui.");
-            Menu();
-        }
-
-        private static void HapusBarang()
-        {
-            Console.Clear();
-            Console.WriteLine("============== HAPUS BARANG ==============");
-            int id = BacaInt("Masukkan ID barang: ", 1, int.MaxValue);
-            int index = Index(id);
-            if (index == -1)
-                throw new InvalidOperationException("Barang dengan ID tersebut tidak ditemukan.");
-
-            Console.Write("Yakin ingin menghapus " + barang[index].Nama + "? (y/n): ");
-            string? konfirmasi = Console.ReadLine();
-            if (konfirmasi == null || konfirmasi.Trim().ToLower() != "y")
-            {
-                Console.WriteLine("Penghapusan dibatalkan.");
-                Menu();
-                return;
-            }
-
-            Barang[] dataBaru = new Barang[barang.Length - 1];
-            int tujuan = 0;
-            for (int i = 0; i < barang.Length; i++)
-            {
-                if (i != index)
-                    dataBaru[tujuan++] = barang[i];
-            }
-
-            barang = dataBaru;
-            SimpanData();
-            Console.WriteLine("Barang berhasil dihapus.");
-            Menu();
-        }
-
-        // -------------------- SEARCHING DAN FILTERING --------------------
-
-        private static void CariBarang()
-        {
-            Console.Clear();
-            Console.WriteLine("============== CARI BARANG ==============");
-            string kata = Baca("Masukkan nama barang: ");
-            Barang[] hasil = barang.Where(item => item.Nama.Contains(kata, StringComparison.OrdinalIgnoreCase)).ToArray();
-            TampilBarang(hasil);
-        }
-
-        private static void FilterBarang()
-        {
-            Console.Clear();
-            Console.WriteLine("============== FILTER BARANG ==============");
-            Console.WriteLine("[1] Kategori Makanan");
-            Console.WriteLine("[2] Kategori Minuman");
-            Console.WriteLine("[3] Kategori kerajinan");
-            Console.WriteLine("[4] Stok tersedia");
-            Console.WriteLine("[5] Stok habis");
-            int pilihan = BacaInt("Pilih filter: ", 1, 5);
-            Barang[] hasil;
-
-            if (pilihan == 1)
-                hasil = barang.Where(item => item.Kategori == "makanan").ToArray();
-            else if (pilihan == 2)
-                hasil = barang.Where(item => item.Kategori == "minuman").ToArray();
-            else if (pilihan == 3)
-                hasil = barang.Where(item => item.Kategori == "kerajinan").ToArray();
-            else if (pilihan == 4)
-                hasil = barang.Where(item => item.Stok > 0).ToArray();
-            else
-                hasil = barang.Where(item => item.Stok == 0).ToArray();
-
-            TampilBarang(hasil);
-        }
-
-        // -------------------- STOK MASUK DAN KELUAR --------------------
-
-        private static void UbahStok(string jenis)
-        {
-            Console.Clear();
-            Console.WriteLine("============== STOK " + jenis + " ==============");
-            int id = BacaInt("ID barang: ", 1, int.MaxValue);
-            int index = Index(id);
-            if (index == -1)
+            if (index_0204 == -1)
                 throw new InvalidOperationException("Barang tidak ditemukan.");
 
-            Barang data = barang[index];
-            Console.WriteLine("Nama barang : " + data.Nama);
-            Console.WriteLine("Stok saat ini: " + data.Stok);
-            int jumlah = BacaInt("Jumlah " + jenis.ToLower() + ": ", 1, int.MaxValue);
+            Barang item_0204 = daftarBarang_0204[index_0204];
 
-            if (jenis == "KELUAR" && jumlah > data.Stok)
-                throw new InvalidOperationException("Stok tidak mencukupi. Stok tersedia: " + data.Stok);
+            Console.WriteLine("Nama lama : " + item_0204.Nama_0204);
+            Console.WriteLine("Harga lama: " + MataUang(item_0204.Harga_0204));
+            Console.WriteLine("Stok lama : " + item_0204.Stok_0204);
 
-            if (jenis == "MASUK")
-                data.Stok += jumlah;
-            else
-                data.Stok -= jumlah;
+            item_0204.Nama_0204 = BacaTeks("Nama baru: ");
+            item_0204.Kategori_0204 = Kategori();
+            item_0204.Harga_0204 = BacaHarga("Harga baru: Rp");
+            item_0204.Stok_0204 = BacaInt("Stok baru: ", 0, int.MaxValue);
+            SimpanData();
 
-            Transaksi transaksiBaru = new Transaksi
+            Console.WriteLine("Barang berhasil diperbarui.");
+            Tunggu();
+        }
+
+        static void HapusBarang()
+        {
+            Console.Clear();
+            Console.WriteLine("============= HAPUS BARANG =============");
+
+            int id_0204 = BacaInt("ID barang: ", 1, int.MaxValue);
+            int index_0204 = IndexBarang(id_0204);
+
+            if (index_0204 == -1)
+                throw new InvalidOperationException("Barang tidak ditemukan.");
+
+            Console.WriteLine("Barang: " + daftarBarang_0204[index_0204].Nama_0204);
+            string konfirmasi_0204 = BacaTeks("Yakin hapus? (Y/N): ");
+
+            if (konfirmasi_0204.ToUpper() != "Y")
             {
-                ID = transaksi.Length == 0 ? 1 : transaksi.Max(item => item.ID) + 1,
-                barangID = data.ID,
-                namaBarang = data.Nama,
-                Jenis = jenis,
-                Jumlah = jumlah,
-                Tanggal = DateTime.Now
+                Console.WriteLine("Penghapusan dibatalkan.");
+                Tunggu();
+                return;
+            }
+
+            Barang[] baru_0204 = new Barang[daftarBarang_0204.Length - 1];
+
+            int posisi_0204 = 0;
+
+            for (int i_0204 = 0; i_0204 < daftarBarang_0204.Length; i_0204++)
+            {
+                if (i_0204 != index_0204)
+                {
+                    baru_0204[posisi_0204] = daftarBarang_0204[i_0204];
+                    posisi_0204++;
+                }
+            }
+
+            daftarBarang_0204 = baru_0204;
+            SimpanData();
+
+            Console.WriteLine("Barang berhasil dihapus.");
+            Tunggu();
+        }
+
+        static void CariBarang()
+        {
+            Console.Clear();
+            Console.WriteLine("============= CARI BARANG =============");
+
+            string kata_0204 = BacaTeks("Nama barang: ").ToLowerInvariant();
+
+            Barang[] hasil_0204 = Array.Empty<Barang>();
+
+            for (int i_0204 = 0; i_0204 < daftarBarang_0204.Length; i_0204++)
+            {
+                string nama_0204 =
+                    daftarBarang_0204[i_0204].Nama_0204.ToLowerInvariant();
+
+                if (nama_0204.Contains(kata_0204))
+                {
+                    Array.Resize(ref hasil_0204, hasil_0204.Length + 1);
+                    hasil_0204[hasil_0204.Length - 1] = daftarBarang_0204[i_0204];
+                }
+            }
+
+            TampilBarang(hasil_0204);
+            Tunggu();
+        }
+
+        static void FilterBarang()
+        {
+            Console.Clear();
+            Console.WriteLine("============= FILTER BARANG =============");
+            Console.WriteLine("[1] Makanan/Minuman");
+            Console.WriteLine("[2] Kerajinan");
+            Console.WriteLine("[3] Lainnya");
+            Console.WriteLine("[4] Stok Tersedia");
+            Console.WriteLine("[5] Stok Habis");
+
+            int pilih_0204 = BacaInt("Pilih filter: ", 1, 5);
+
+            Barang[] hasil_0204 = Array.Empty<Barang>();
+
+            for (int i_0204 = 0; i_0204 < daftarBarang_0204.Length; i_0204++)
+            {
+                Barang item_0204 = daftarBarang_0204[i_0204];
+                bool sesuai_0204 = false;
+
+                if (pilih_0204 == 1 && item_0204.Kategori_0204 == "makanan/minuman")
+                    sesuai_0204 = true;
+                else if (pilih_0204 == 2 && item_0204.Kategori_0204 == "kerajinan")
+                    sesuai_0204 = true;
+                else if (pilih_0204 == 3 && item_0204.Kategori_0204 == "lainnya")
+                    sesuai_0204 = true;
+                else if (pilih_0204 == 4 && item_0204.Stok_0204 > 0)
+                    sesuai_0204 = true;
+                else if (pilih_0204 == 5 && item_0204.Stok_0204 == 0)
+                    sesuai_0204 = true;
+                    
+                if (sesuai_0204)
+                {
+                    Array.Resize(ref hasil_0204, hasil_0204.Length + 1);
+                    hasil_0204[hasil_0204.Length - 1] = item_0204;
+                }
+            }
+
+            TampilBarang(hasil_0204);
+            Tunggu();
+        }
+
+        static void UbahStok(string jenis_0204)
+        {
+            Console.Clear();
+            Console.WriteLine("============= STOK " + jenis_0204 + " =============");
+
+            int id_0204 = BacaInt("ID barang: ", 1, int.MaxValue);
+            int index_0204 = IndexBarang(id_0204);
+
+            if (index_0204 == -1)
+                throw new InvalidOperationException("Barang tidak ditemukan.");
+
+            Barang item_0204 = daftarBarang_0204[index_0204];
+
+            Console.WriteLine("Nama barang: " + item_0204.Nama_0204);
+            Console.WriteLine("Stok saat ini: " + item_0204.Stok_0204);
+
+            int jumlah_0204 = BacaInt("Jumlah stok: ", 1, int.MaxValue);
+
+            if (jenis_0204 == "KELUAR" && jumlah_0204 > item_0204.Stok_0204)
+                throw new InvalidOperationException("Stok tidak mencukupi.");
+
+            if (jenis_0204 == "MASUK")
+            {
+                item_0204.Stok_0204 = checked(item_0204.Stok_0204 + jumlah_0204);
+            }
+            else
+            {
+                item_0204.Stok_0204 -= jumlah_0204;
+            }
+
+            Transaksi transaksiBaru_0204 = new Transaksi
+            {
+                ID_0204 = IDTransaksi(),
+                BarangID_0204 = item_0204.ID_0204,
+                NamaBarang_0204 = item_0204.Nama_0204,
+                Jenis_0204 = jenis_0204,
+                Jumlah_0204 = jumlah_0204,
+                Tanggal_0204 = DateTime.Now
             };
 
-            Array.Resize(ref transaksi, transaksi.Length + 1);
-            transaksi[transaksi.Length - 1] = transaksiBaru;
+            Array.Resize(ref daftarTransaksi_0204, daftarTransaksi_0204.Length + 1);
+            daftarTransaksi_0204[daftarTransaksi_0204.Length - 1] = transaksiBaru_0204;
             SimpanData();
 
             Console.WriteLine("Stok berhasil diperbarui.");
-            Console.WriteLine("Stok sekarang: " + data.Stok);
-            Menu();
+            Console.WriteLine("Stok sekarang: " + item_0204.Stok_0204);
+            Tunggu();
         }
 
-        private static void TampilRiwayat(Transaksi[] dataTransaksi)
+        static void Riwayat()
         {
             Console.Clear();
-            Console.WriteLine("================ RIWAYAT STOK ================");
-            if (dataTransaksi.Length == 0)
+            Console.WriteLine("============= RIWAYAT TRANSAKSI =============");
+
+            if (daftarTransaksi_0204.Length == 0)
             {
-                Console.WriteLine("Belum ada transaksi stok.");
-                Menu();
+                Console.WriteLine("Belum ada transaksi.");
+                Tunggu();
                 return;
             }
 
-            Console.WriteLine("{0,-5} {1,-20} {2,-10} {3,8} {4,-18}", "ID", "BARANG", "JENIS", "JUMLAH", "TANGGAL");
-            Console.WriteLine(new string('-', 68));
-            for (int i = dataTransaksi.Length - 1; i >= 0; i--)
+            Console.WriteLine("{0,-5} {1,-20} {2,-10} {3,8} {4,-20}", "ID", "NAMA BARANG", "JENIS", "JUMLAH", "TANGGAL");
+            Console.WriteLine(new string('-', 70));
+
+            for (int i_0204 = daftarTransaksi_0204.Length - 1; i_0204 >= 0; i_0204--)
             {
-                Transaksi item = dataTransaksi[i];
-                Console.WriteLine("{0,-5} {1,-20} {2,-10} {3,8} {4,-18}",
-                    item.ID,
-                    Nama(item.namaBarang, 19),
-                    item.Jenis,
-                    item.Jumlah,
-                    item.Tanggal.ToString("dd-MM-yyyy HH:mm"));
+                Transaksi item_0204 = daftarTransaksi_0204[i_0204];
+                Console.WriteLine("{0,-5} {1,-20} {2,-10} {3,8} {4,-20}", 
+                    item_0204.ID_0204, 
+                    item_0204.NamaBarang_0204, 
+                    item_0204.Jenis_0204, 
+                    item_0204.Jumlah_0204, 
+                    item_0204.Tanggal_0204.ToString("dd-MM-yyyy HH:mm"));
             }
-            Menu();
+
+            Tunggu();
         }
     }
 }

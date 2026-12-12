@@ -1,0 +1,15 @@
+D:\Pemograman\C#\TUBES-ALPRO-CS\bin\Debug\net8.0\AplikasiKoperasi.exe
+D:\Pemograman\C#\TUBES-ALPRO-CS\bin\Debug\net8.0\AplikasiKoperasi.deps.json
+D:\Pemograman\C#\TUBES-ALPRO-CS\bin\Debug\net8.0\AplikasiKoperasi.runtimeconfig.json
+D:\Pemograman\C#\TUBES-ALPRO-CS\bin\Debug\net8.0\AplikasiKoperasi.dll
+D:\Pemograman\C#\TUBES-ALPRO-CS\bin\Debug\net8.0\AplikasiKoperasi.pdb
+D:\Pemograman\C#\TUBES-ALPRO-CS\obj\Debug\net8.0\AplikasiKoperasi.GeneratedMSBuildEditorConfig.editorconfig
+D:\Pemograman\C#\TUBES-ALPRO-CS\obj\Debug\net8.0\AplikasiKoperasi.AssemblyInfoInputs.cache
+D:\Pemograman\C#\TUBES-ALPRO-CS\obj\Debug\net8.0\AplikasiKoperasi.AssemblyInfo.cs
+D:\Pemograman\C#\TUBES-ALPRO-CS\obj\Debug\net8.0\AplikasiKoperasi.csproj.CoreCompileInputs.cache
+D:\Pemograman\C#\TUBES-ALPRO-CS\obj\Debug\net8.0\AplikasiKoperasi.sourcelink.json
+D:\Pemograman\C#\TUBES-ALPRO-CS\obj\Debug\net8.0\AplikasiKoperasi.dll
+D:\Pemograman\C#\TUBES-ALPRO-CS\obj\Debug\net8.0\refint\AplikasiKoperasi.dll
+D:\Pemograman\C#\TUBES-ALPRO-CS\obj\Debug\net8.0\AplikasiKoperasi.pdb
+D:\Pemograman\C#\TUBES-ALPRO-CS\obj\Debug\net8.0\AplikasiKoperasi.genruntimeconfig.cache
+D:\Pemograman\C#\TUBES-ALPRO-CS\obj\Debug\net8.0\ref\AplikasiKoperasi.dll

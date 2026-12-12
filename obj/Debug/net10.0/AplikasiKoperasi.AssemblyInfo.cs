@@ -13,7 +13,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("AplikasiKoperasi")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+3c70b5f9494d7f998b7cc08af96ae37c0e85cf52")]
 [assembly: System.Reflection.AssemblyProductAttribute("AplikasiKoperasi")]
 [assembly: System.Reflection.AssemblyTitleAttribute("AplikasiKoperasi")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]
